@@ -1,23 +1,24 @@
 import p5 from 'p5';
 import { Tower } from './tower.ts';
 import { Enemy } from './enemy.ts';
+import { Level } from './level.ts';
 import { HUD } from './hud/hud.ts';
-
-const SPAWN_INTERVAL = 600; // ponytail: 10s * 60fps; `age` is the difficulty clock — ramp this down later
 
 export class System {
   p: p5;
   tower: Tower;
   enemies: Enemy[];
-  age: number;
+  level: Level;
+  spawnTimer: number;
   hud: HUD;
 
   constructor(p: p5) {
     this.p = p;
     this.tower = new Tower(p);
     this.enemies = [];
-    this.age = 0;
-    this.hud = new HUD(p, this.tower);
+    this.level = new Level();
+    this.spawnTimer = this.level.spawnInterval; // start "due" so the first enemy spawns immediately
+    this.hud = new HUD(p, this.tower, this.level);
   }
 
   resize() {
@@ -25,20 +26,22 @@ export class System {
   }
 
   update() {
-    if (this.age % SPAWN_INTERVAL === 0) {
-      this.enemies.push(new Enemy(this.p)); // age 0 → first enemy spawns immediately
+    this.spawnTimer += 1;
+    if (this.spawnTimer >= this.level.spawnInterval) {
+      this.enemies.push(new Enemy(this.p));
+      this.spawnTimer = 0;
     }
-
-    this.age += 1;
 
     this.tower.update(this.enemies); // fires, moves bullets, damages enemies
     for (const e of this.enemies) e.update();
 
-    // cull enemies that died or reached the tower (arriving costs the tower the enemy's damage)
     this.enemies = this.enemies.filter((e) => {
-      if (e.life <= 0) return false;
+      if (e.life <= 0) {
+        this.level.recordKill(); // destroyed by the tower → counts toward advancing
+        return false;
+      }
       if (e.reachedTower(this.tower)) {
-        this.tower.life -= e.damage;
+        this.tower.life -= e.damage; // reaching the tower costs it the enemy's damage
         return false;
       }
       return true;

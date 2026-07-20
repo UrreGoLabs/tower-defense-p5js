@@ -11,15 +11,15 @@ export class Enemy {
   constructor(p: p5) {
     this.p = p;
     this.life = 10;
-    this.damage = 10; // life removed from the tower on contact
+    this.damage = 1;
     const center = p.createVector(p.width / 2, p.height / 2);
-    // pick a random direction, then land on the visible edge (inset by half size so it's fully on-screen)
+
+    // spawn on a circle of radius vmax/2 around the center, at a random angle
     const dir = p5.Vector.fromAngle(p.random(p.TWO_PI));
-    const halfW = p.width / 2 - this.size / 2;
-    const halfH = p.height / 2 - this.size / 2;
-    const reach = Math.min(halfW / Math.abs(dir.x), halfH / Math.abs(dir.y));
-    this.pos = dir.mult(reach).add(center);
+    const vmax = Math.max(p.width, p.height);
     const vmin = Math.min(p.width, p.height);
+
+    this.pos = dir.mult(vmax / 2).add(center);
     this.vel = p5.Vector.sub(center, this.pos).setMag(vmin * 0.001);
   }
 
