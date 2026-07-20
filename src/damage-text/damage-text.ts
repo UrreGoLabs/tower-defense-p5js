@@ -1,6 +1,5 @@
 import p5 from 'p5';
-
-const LIFE = 60; // ponytail: ~1s at 60fps
+import { LIFE } from './constants.ts';
 
 export class DamageText {
   p: p5;

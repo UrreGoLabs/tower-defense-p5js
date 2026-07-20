@@ -1,5 +1,5 @@
 import p5 from 'p5';
-import type { Level } from '../level.ts';
+import type { Level } from '../level/level.ts';
 
 // level progress bar, top-left; white fill = enemies still alive this level
 export class LevelProgress {

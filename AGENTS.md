@@ -21,6 +21,7 @@ There are no tests. Verify changes by running `npm run build` (catches type erro
 ## Conventions
 
 - One class per entity file; entities expose `update()` and/or `draw(p)`. `System` drives them from p5's `draw` loop.
+- **A file never holds both a class and module-level constants.** When a class needs constants, make a folder: the class in `<name>/<name>.ts` and its constants in `<name>/constants.ts` (e.g. `level/level.ts` + `level/constants.ts`). Inline literals inside methods are fine — this is only about top-level `const` declarations.
 - Relative imports include the `.ts` extension (bundler mode). Use `import type` for type-only imports (`verbatimModuleSyntax` is on).
 - `tsconfig` flags `noUnusedLocals`/`noUnusedParameters` — no dead variables.
 - Match the surrounding style: small classes, no external deps beyond p5, no abstractions until a second use case exists.

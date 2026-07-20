@@ -1,22 +1,10 @@
 import p5 from 'p5';
-import { Tower } from './tower.ts';
-import { Enemy } from './enemy.ts';
-import { Level } from './level.ts';
-import { HUD } from './hud/hud.ts';
-import { UpgradeModal } from './upgrade-modal.ts';
-
-type Upgrade = { label: string; apply: (t: Tower) => void };
-
-// full pool; 3 are drawn at random (equal odds) after each level
-const UPGRADES: Upgrade[] = [
-  { label: '+50% damage', apply: (t) => { t.damage *= 1.5; } },
-  { label: '-10% cooldown', apply: (t) => { t.fireCooldown *= 0.9; } },
-  { label: '+1 bullet', apply: (t) => { t.bulletsPerShot += 1; } },
-  { label: '+20% max health', apply: (t) => { const gain = t.maxLife * 0.2; t.maxLife += gain; t.life += gain; } },
-  { label: '+1% HP/s regen', apply: (t) => { t.regenFraction += 0.01; } },
-];
-
-const CHOICES_SHOWN = 3;
+import { Tower } from '../tower.ts';
+import { Enemy } from '../enemy/enemy.ts';
+import { Level } from '../level/level.ts';
+import { HUD } from '../hud/hud.ts';
+import { UpgradeModal } from '../upgrade-modal.ts';
+import { UPGRADES, CHOICES_SHOWN, type Upgrade } from './constants.ts';
 
 export class System {
   p: p5;

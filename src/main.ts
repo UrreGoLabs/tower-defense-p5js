@@ -1,5 +1,5 @@
 import p5 from 'p5';
-import { System } from './system.ts';
+import { System } from './system/system.ts';
 
 new p5((p: p5) => {
   let system: System;

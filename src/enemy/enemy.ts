@@ -1,8 +1,6 @@
 import p5 from 'p5';
-import type { Tower } from './tower.ts';
-
-const BASE_LIFE = 2;
-const LIFE_GROWTH = 1.2; // enemy life ×1.2 per level
+import type { Tower } from '../tower.ts';
+import { BASE_LIFE, LIFE_GROWTH } from './constants.ts';
 
 export class Enemy {
   p: p5;

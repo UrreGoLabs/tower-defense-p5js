@@ -1,6 +1,6 @@
 import p5 from 'p5';
 import type { Tower } from '../tower.ts';
-import type { Level } from '../level.ts';
+import type { Level } from '../level/level.ts';
 import { TowerLife } from './tower-life.ts';
 import { LevelProgress } from './level-progress.ts';
 

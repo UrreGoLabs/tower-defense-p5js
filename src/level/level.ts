@@ -1,7 +1,4 @@
-const BASE_SPAWN_INTERVAL = 180;
-const BASE_ENEMIES_TO_KILL = 10; // kills to advance at level 1
-const SPAWN_DECAY = 0.75;
-const ENEMIES_GROWTH = 1.5;
+import { BASE_SPAWN_INTERVAL, BASE_ENEMIES_TO_KILL, SPAWN_DECAY, ENEMIES_GROWTH } from './constants.ts';
 
 export class Level {
   level: number;

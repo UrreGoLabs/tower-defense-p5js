@@ -1,7 +1,7 @@
 import p5 from 'p5';
 import { Bullet } from './bullet.ts';
-import { DamageText } from './damage-text.ts';
-import type { Enemy } from './enemy.ts';
+import { DamageText } from './damage-text/damage-text.ts';
+import type { Enemy } from './enemy/enemy.ts';
 
 export class Tower {
   p: p5;

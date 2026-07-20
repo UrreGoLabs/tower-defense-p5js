@@ -1,5 +1,5 @@
 import p5 from 'p5';
-import type { Enemy } from './enemy.ts';
+import type { Enemy } from './enemy/enemy.ts';
 
 export class Bullet {
   p: p5;
