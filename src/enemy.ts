@@ -31,6 +31,18 @@ export class Enemy {
     return vmin * 0.04;
   }
 
+  // only enemies at least partly on-screen can be shot
+  get isTargetable(): boolean {
+    const half = this.size / 2;
+
+    return (
+      this.pos.x + half > 0 &&
+      this.pos.x - half < this.p.width &&
+      this.pos.y + half > 0 &&
+      this.pos.y - half < this.p.height
+    );
+  }
+
   update() {
     this.pos.add(this.vel);
   }

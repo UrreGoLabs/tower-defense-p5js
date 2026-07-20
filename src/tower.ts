@@ -72,7 +72,8 @@ export class Tower {
 
   // the n closest distinct enemies, nearest first
   nearestEnemies(enemies: Enemy[], n: number): Enemy[] {
-    return [...enemies]
+    return enemies
+      .filter((e) => e.isTargetable)
       .sort((a, b) => p5.Vector.dist(this.pos, a.pos) - p5.Vector.dist(this.pos, b.pos))
       .slice(0, n);
   }
