@@ -1,7 +1,7 @@
 import p5 from 'p5';
 import type { Tower } from './tower.ts';
 
-const BASE_LIFE = 5;
+const BASE_LIFE = 2;
 const LIFE_GROWTH = 1.2; // enemy life ×1.2 per level
 
 export class Enemy {
@@ -23,12 +23,13 @@ export class Enemy {
     const vmin = Math.min(p.width, p.height);
 
     this.pos = dir.mult(vmax / 2).add(center);
-    this.vel = p5.Vector.sub(center, this.pos).setMag(vmin * 0.001);
+    const speed = vmin * 0.001 * p.random(0.5, 1.5);
+    this.vel = p5.Vector.sub(center, this.pos).setMag(speed);
   }
 
   get size(): number {
     const vmin = Math.min(this.p.windowWidth, this.p.windowHeight);
-    return vmin * 0.04;
+    return vmin * 0.02;
   }
 
   // only enemies at least partly on-screen can be shot
