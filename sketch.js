@@ -1,7 +1,54 @@
+let tower;
+let enemies = [];
+let bullets = [];
+const spawnInterval = 600; // ponytail: 10s * 60fps, constant for now — ramp down later for difficulty
+
 function setup() {
-    createCanvas(800, 600);
+  createCanvas(windowWidth, windowHeight);
+  tower = new Tower();
+}
+
+function windowResized() {
+  resizeCanvas(windowWidth, windowHeight);
+  tower.pos.set(width / 2, height / 2); // keep the tower centered
 }
 
 function draw() {
-    background(220);
+  background('#2f2f2f');
+
+  if (frameCount % spawnInterval === 0) {
+    enemies.push(new Enemy());
+  }
+
+  tower.update(enemies, bullets);
+  tower.draw();
+
+  for (let i = bullets.length - 1; i >= 0; i--) {
+    const b = bullets[i];
+    b.update();
+    b.draw();
+    let hit = false;
+    for (const e of enemies) {
+      if (b.hits(e)) {
+        e.life -= b.damage;
+        hit = true;
+        break;
+      }
+    }
+    if (hit || b.offscreen()) bullets.splice(i, 1);
+  }
+
+  for (let i = enemies.length - 1; i >= 0; i--) {
+    const e = enemies[i];
+    e.update();
+    e.draw();
+    if (e.life <= 0) {
+      enemies.splice(i, 1);
+      continue;
+    }
+    if (e.reachedTower(tower)) {
+      tower.life -= 10;
+      enemies.splice(i, 1);
+    }
+  }
 }
