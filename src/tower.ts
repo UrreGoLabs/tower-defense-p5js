@@ -5,27 +5,48 @@ import type { Enemy } from './enemy.ts';
 export class Tower {
   p: p5;
   pos: p5.Vector;
-  r: number;
   life: number;
   cooldown: number;
+  bullets: Bullet[];
 
   constructor(p: p5) {
     this.p = p;
     this.pos = p.createVector(p.width / 2, p.height / 2);
-    this.r = 50;
     this.life = 100;
     this.cooldown = 0;
+    this.bullets = [];
   }
 
-  update(enemies: Enemy[], bullets: Bullet[]) {
+  get r(): number {
+    const vmin = Math.min(this.p.windowWidth, this.p.windowHeight);
+    return vmin * 0.05;
+  }
+
+  update(enemies: Enemy[]) {
+    // fire at the nearest enemy on cooldown
     if (this.cooldown > 0) {
       this.cooldown--;
-      return;
+    } else {
+      const target = this.nearest(enemies);
+      if (target) {
+        this.bullets.push(new Bullet(this.p, this.pos.copy(), target.pos));
+        this.cooldown = 30; // ponytail: fixed ~0.5s fire rate
+      }
     }
-    const target = this.nearest(enemies);
-    if (target) {
-      bullets.push(new Bullet(this.p, this.pos.copy(), target.pos));
-      this.cooldown = 30; // ponytail: fixed ~0.5s fire rate
+
+    // move bullets, apply damage on hit, cull spent/offscreen ones
+    for (let i = this.bullets.length - 1; i >= 0; i--) {
+      const b = this.bullets[i];
+      b.update();
+      let hit = false;
+      for (const e of enemies) {
+        if (b.hits(e)) {
+          e.life -= b.damage;
+          hit = true;
+          break;
+        }
+      }
+      if (hit || b.offscreen()) this.bullets.splice(i, 1);
     }
   }
 
@@ -47,5 +68,6 @@ export class Tower {
     p.noStroke();
     p.fill(0, 0, 255); // blue
     p.circle(this.pos.x, this.pos.y, this.r * 2);
+    for (const b of this.bullets) b.draw();
   }
 }
