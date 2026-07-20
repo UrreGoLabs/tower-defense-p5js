@@ -27,11 +27,14 @@ export class Level {
     return (this.enemiesToKill - this.killed) / this.enemiesToKill;
   }
 
-  recordKill() {
+  // returns true if this kill completed the level
+  recordKill(): boolean {
     this.killed += 1;
     if (this.killed >= this.enemiesToKill) {
       this.level += 1;
       this.killed = 0;
+      return true;
     }
+    return false;
   }
 }

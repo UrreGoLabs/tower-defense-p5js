@@ -14,6 +14,10 @@ new p5((p: p5) => {
     system.resize();
   };
 
+  p.mousePressed = () => {
+    system.handleClick(p.mouseX, p.mouseY);
+  };
+
   p.draw = () => {
     system.update();
     system.draw();

@@ -9,6 +9,9 @@ export class Tower {
   life: number;
   maxLife: number;
   cooldown: number;
+  fireCooldown: number;
+  damage: number;
+  bulletsPerShot: number;
   bullets: Bullet[];
   damageTexts: DamageText[];
 
@@ -18,6 +21,9 @@ export class Tower {
     this.maxLife = 100;
     this.life = this.maxLife;
     this.cooldown = 0;
+    this.fireCooldown = 30; // frames between shots
+    this.damage = 1; // damage per bullet
+    this.bulletsPerShot = 1; // distinct enemies hit per shot
     this.bullets = [];
     this.damageTexts = [];
   }
@@ -28,14 +34,16 @@ export class Tower {
   }
 
   update(enemies: Enemy[]) {
-    // fire at the nearest enemy on cooldown
+    // fire at the nearest distinct enemies on cooldown
     if (this.cooldown > 0) {
       this.cooldown--;
     } else {
-      const target = this.nearest(enemies);
-      if (target) {
-        this.bullets.push(new Bullet(this.p, this.pos.copy(), target.pos));
-        this.cooldown = 30; // ponytail: fixed ~0.5s fire rate
+      const targets = this.nearestEnemies(enemies, this.bulletsPerShot);
+      if (targets.length > 0) {
+        for (const t of targets) {
+          this.bullets.push(new Bullet(this.p, this.pos.copy(), t.pos, this.damage));
+        }
+        this.cooldown = this.fireCooldown;
       }
     }
 
@@ -62,17 +70,11 @@ export class Tower {
     }
   }
 
-  nearest(enemies: Enemy[]): Enemy | null {
-    let best: Enemy | null = null;
-    let bestD = Infinity;
-    for (const e of enemies) {
-      const d = p5.Vector.dist(this.pos, e.pos);
-      if (d < bestD) {
-        bestD = d;
-        best = e;
-      }
-    }
-    return best;
+  // the n closest distinct enemies, nearest first
+  nearestEnemies(enemies: Enemy[], n: number): Enemy[] {
+    return [...enemies]
+      .sort((a, b) => p5.Vector.dist(this.pos, a.pos) - p5.Vector.dist(this.pos, b.pos))
+      .slice(0, n);
   }
 
   draw() {

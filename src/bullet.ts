@@ -7,11 +7,11 @@ export class Bullet {
   vel: p5.Vector;
   damage: number;
 
-  constructor(p: p5, pos: p5.Vector, targetPos: p5.Vector) {
+  constructor(p: p5, pos: p5.Vector, targetPos: p5.Vector, damage: number) {
     this.p = p;
     this.pos = pos;
     this.vel = p5.Vector.sub(targetPos, pos).setMag(6); // ponytail: fixed speed, aimed once at spawn
-    this.damage = 1;
+    this.damage = damage;
   }
 
   // length ~2% of the smaller screen dimension
