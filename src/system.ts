@@ -22,11 +22,11 @@ export class System {
   }
 
   update() {
-    this.age += 1;
-
     if (this.age % SPAWN_INTERVAL === 0) {
-      this.enemies.push(new Enemy(this.p));
+      this.enemies.push(new Enemy(this.p)); // age 0 → first enemy spawns immediately
     }
+
+    this.age += 1;
 
     this.tower.update(this.enemies); // fires, moves bullets, damages enemies
     for (const e of this.enemies) e.update();
@@ -44,7 +44,7 @@ export class System {
 
   draw() {
     this.p.background(10); // almost black
-    this.tower.draw();
     this.enemies.forEach((e) => e.draw());
+    this.tower.draw(); // after enemies, so bullets and damage numbers sit on top
   }
 }

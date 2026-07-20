@@ -11,7 +11,7 @@ export class Bullet {
     this.p = p;
     this.pos = pos;
     this.vel = p5.Vector.sub(targetPos, pos).setMag(6); // ponytail: fixed speed, aimed once at spawn
-    this.damage = 20;
+    this.damage = 1;
   }
 
   // length ~2% of the smaller screen dimension

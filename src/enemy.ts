@@ -9,18 +9,21 @@ export class Enemy {
 
   constructor(p: p5) {
     this.p = p;
-    this.life = 100;
+    this.life = 10;
     const center = p.createVector(p.width / 2, p.height / 2);
-    // spawn just off a random edge via polar coords, then head for the center
-    const angle = p.random(p.TWO_PI);
-    const radius = Math.hypot(p.width, p.height) / 2 + this.size; // clears whatever the canvas size is
-    this.pos = p5.Vector.fromAngle(angle).mult(radius).add(center);
-    this.vel = p5.Vector.sub(center, this.pos).setMag(1.2); // ponytail: fixed speed
+    // pick a random direction, then land on the visible edge (inset by half size so it's fully on-screen)
+    const dir = p5.Vector.fromAngle(p.random(p.TWO_PI));
+    const halfW = p.width / 2 - this.size / 2;
+    const halfH = p.height / 2 - this.size / 2;
+    const reach = Math.min(halfW / Math.abs(dir.x), halfH / Math.abs(dir.y));
+    this.pos = dir.mult(reach).add(center);
+    const vmin = Math.min(p.width, p.height);
+    this.vel = p5.Vector.sub(center, this.pos).setMag(vmin * 0.002); // ~0.2% of vmin, so travel time is screen-size independent
   }
 
   get size(): number {
     const vmin = Math.min(this.p.windowWidth, this.p.windowHeight);
-    return vmin * 0.05;
+    return vmin * 0.04;
   }
 
   update() {
