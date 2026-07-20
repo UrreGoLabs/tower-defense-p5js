@@ -1,6 +1,9 @@
 import p5 from 'p5';
 import type { Tower } from './tower.ts';
 
+const BASE_LIFE = 5;
+const LIFE_GROWTH = 1.2; // enemy life ×1.2 per level
+
 export class Enemy {
   p: p5;
   life: number;
@@ -8,9 +11,9 @@ export class Enemy {
   pos: p5.Vector;
   vel: p5.Vector;
 
-  constructor(p: p5) {
+  constructor(p: p5, level: number) {
     this.p = p;
-    this.life = 10;
+    this.life = BASE_LIFE * LIFE_GROWTH ** (level - 1);
     this.damage = 1;
     const center = p.createVector(p.width / 2, p.height / 2);
 

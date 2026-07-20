@@ -52,7 +52,7 @@ export class System {
 
     this.spawnTimer += 1;
     if (this.spawnTimer >= this.level.spawnInterval) {
-      this.enemies.push(new Enemy(this.p));
+      this.enemies.push(new Enemy(this.p, this.level.level));
       this.spawnTimer = 0;
     }
 
