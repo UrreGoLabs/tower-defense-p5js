@@ -1,7 +1,7 @@
 const BASE_SPAWN_INTERVAL = 180;
 const BASE_ENEMIES_TO_KILL = 10; // kills to advance at level 1
-const SPAWN_DECAY = 0.9; // spawn interval shrinks 10% per level
-const ENEMIES_GROWTH = 1.1; // kills-to-advance grows 10% per level
+const SPAWN_DECAY = 0.75;
+const ENEMIES_GROWTH = 1.5;
 
 export class Level {
   level: number;
