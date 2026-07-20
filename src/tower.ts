@@ -12,6 +12,7 @@ export class Tower {
   fireCooldown: number;
   damage: number;
   bulletsPerShot: number;
+  regenFraction: number;
   bullets: Bullet[];
   damageTexts: DamageText[];
 
@@ -24,6 +25,7 @@ export class Tower {
     this.fireCooldown = 30; // frames between shots
     this.damage = 1; // damage per bullet
     this.bulletsPerShot = 1; // distinct enemies hit per shot
+    this.regenFraction = 0; // fraction of maxLife healed per second
     this.bullets = [];
     this.damageTexts = [];
   }
@@ -34,6 +36,11 @@ export class Tower {
   }
 
   update(enemies: Enemy[]) {
+    // passive regen (frame-based, assumes ~60fps like the rest of the game)
+    if (this.regenFraction > 0 && this.life < this.maxLife) {
+      this.life = Math.min(this.maxLife, this.life + (this.maxLife * this.regenFraction) / 60);
+    }
+
     // fire at the nearest distinct enemies on cooldown
     if (this.cooldown > 0) {
       this.cooldown--;

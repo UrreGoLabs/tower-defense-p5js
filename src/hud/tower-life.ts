@@ -33,7 +33,7 @@ export class TowerLife {
     p.fill(255); // white label
     p.textAlign(p.CENTER, p.CENTER);
     p.textSize(h * 0.6);
-    p.text(`${life}/${this.tower.maxLife}`, x + w / 2, y + h / 2);
+    p.text(`${Math.ceil(life)}/${Math.round(this.tower.maxLife)}`, x + w / 2, y + h / 2);
     p.pop();
   }
 }
