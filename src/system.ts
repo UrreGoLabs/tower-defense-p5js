@@ -90,7 +90,7 @@ export class System {
   }
 
   draw() {
-    this.p.background(10); // almost black
+    this.p.background(33);
     this.enemies.forEach((e) => e.draw());
     this.tower.draw(); // after enemies, so bullets and damage numbers sit on top
     this.hud.draw(); // overlay, on top of everything
