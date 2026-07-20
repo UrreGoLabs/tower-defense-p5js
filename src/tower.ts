@@ -7,6 +7,7 @@ export class Tower {
   p: p5;
   pos: p5.Vector;
   life: number;
+  maxLife: number;
   cooldown: number;
   bullets: Bullet[];
   damageTexts: DamageText[];
@@ -14,7 +15,8 @@ export class Tower {
   constructor(p: p5) {
     this.p = p;
     this.pos = p.createVector(p.width / 2, p.height / 2);
-    this.life = 100;
+    this.maxLife = 100;
+    this.life = this.maxLife;
     this.cooldown = 0;
     this.bullets = [];
     this.damageTexts = [];
