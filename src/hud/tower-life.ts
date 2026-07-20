@@ -16,8 +16,9 @@ export class TowerLife {
     const vmin = Math.min(p.windowWidth, p.windowHeight);
     const w = vmin * 0.4;
     const h = vmin * 0.05;
-    const x = p.width / 2 - w / 2;
-    const y = vmin * 0.03; // margin from the top
+    const margin = vmin * 0.03;
+    const x = p.width - w - margin; // top-right
+    const y = margin;
 
     const life = Math.max(0, this.tower.life);
     const pct = life / this.tower.maxLife;
@@ -32,7 +33,7 @@ export class TowerLife {
     p.fill(255); // white label
     p.textAlign(p.CENTER, p.CENTER);
     p.textSize(h * 0.6);
-    p.text(`${life}/${this.tower.maxLife}`, p.width / 2, y + h / 2);
+    p.text(`${life}/${this.tower.maxLife}`, x + w / 2, y + h / 2);
     p.pop();
   }
 }
